@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>MT103 to pacs.008: what happens to every field</title>
+<meta name="description" content="Convert a SWIFT MT103 to ISO 20022 pacs.008 in your browser. See every field, and find addresses that banks no longer accept.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>MT103 <span aria-hidden="true">→</span><span class="sr">to</span> pacs.008</h1>
+  <p>Paste an old SWIFT payment message. See its ISO 20022 version, what happened to each field, and which addresses banks stopped accepting on 14 November 2026.</p>
+</header>
+<main>
+  <section class="source" aria-labelledby="source-title">
+    <div class="bar">
+      <h2 id="source-title">MT103</h2>
+      <label>Example <select id="sample"></select></label>
+    </div>
+    <textarea id="input" aria-labelledby="source-title" spellcheck="false" autocomplete="off" autocapitalize="characters"></textarea>
+    <p class="hint">The conversion runs in this page. Your message is not sent anywhere.</p>
+  </section>
+  <section class="result" aria-labelledby="verdict">
+    <h2 id="verdict" role="status"></h2>
+    <div id="output">
+      <div class="scroll" tabindex="0" role="region" aria-label="Field report">
+        <table>
+          <thead><tr><th scope="col">Field</th><th scope="col">Value</th><th scope="col">pacs.008 element</th><th scope="col">Result</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="bar">
+        <h2>pacs.008.001.08</h2>
+        <button id="download" type="button">Download XML</button>
+      </div>
+      <pre id="xml" tabindex="0" aria-label="pacs.008 XML"></pre>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>A learning project with fictional data. It covers the public ISO 20022 schema and published bank guides, not the full CBPR+ rulebook. Do not use it to release payments.</p>
+</footer>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
